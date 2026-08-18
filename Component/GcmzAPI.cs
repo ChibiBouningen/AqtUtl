@@ -132,11 +132,13 @@ namespace AqT_Utl.Component
                             }
                         }
                     }
-                    exopath = exopath.Replace(@"\", "\\\\\\\\");
-                    var buf = Encoding.UTF8.GetBytes("{\"layer\":" + layer + ",\"frameAdvance\":" + moveframe + ",\"files\":[\"" + exopath + "\"]}\n");
+                    exopath = exopath.Replace(@"\", "\\\\");
+                    string json = "{\"layer\":" + layer + ",\"frameAdvance\":" + moveframe + ",\"files\":[\"" + exopath + "\"]}";
+                    bool apiVersion2 = d.GCMZAPIVer >= 2;
+                    var buf = (apiVersion2 ? Encoding.Unicode : Encoding.UTF8).GetBytes(json);
                     var cds = new COPYDATASTRUCT
                     {
-                        dwData = (IntPtr)1,
+                        dwData = (IntPtr)(apiVersion2 ? 2 : 1),
                         cbData = buf.Length,
                         lpData = Marshal.AllocHGlobal(buf.Length)
                     };
